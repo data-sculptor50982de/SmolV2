@@ -13,7 +13,6 @@ export function SmolTokenButton(props: {
 	displayChevron?: boolean;
 	onClick?: () => void;
 	price?: TNormalizedBN;
-	appearAs?: 'modal' | 'curtain';
 	className?: string;
 }): ReactElement {
 	const {getToken} = useTokenList();
@@ -77,14 +76,13 @@ export function SmolTokenButton(props: {
 			className={cl(
 				'flex flex-row gap-2 items-center justify-between rounded-[4px] py-4 w-full h-full cursor-default',
 				'disabled:cursor-not-allowed',
-				props.appearAs === 'curtain'
-					? 'bg-neutral-200 hover:bg-neutral-300 disabled:hover:bg-neutral-200 disabled:opacity-20'
-					: 'bg-white hover:bg-grey-100 disabled:opacity-20',
+				'bg-neutral-200 hover:bg-neutral-300 disabled:hover:bg-neutral-200 disabled:opacity-20',
+
 				props.onClick && 'px-4 transition-colors cursor-pointer',
 				props.className
 			)}
 			disabled={props.isDisabled}>
-			<div className={'flex w-full items-center justify-between'}>
+			<div className={cl('flex w-full justify-between')}>
 				<div
 					className={cl(
 						'flex w-full justify-between gap-2',
@@ -115,26 +113,14 @@ export function SmolTokenButton(props: {
 							{props.token?.symbol || 'Select token'}
 						</p>
 						{!!props.token?.address && (
-							<p
-								className={cl(
-									'text-xs',
-									props.appearAs === 'modal' ? 'text-grey-700' : 'text-neutral-600'
-								)}>
-								{truncateHex(props.token.address, 5)}
-							</p>
+							<p className={cl('text-xs', 'text-neutral-600')}>{truncateHex(props.token.address, 5)}</p>
 						)}
 					</div>
 					{props.token && (
 						<div className={'h-full whitespace-nowrap text-right'}>
 							<b className={'text-left text-base'}>{tokenBalance}</b>
 
-							<p
-								className={cl(
-									'text-xs',
-									props.appearAs === 'modal' ? 'text-grey-700' : 'text-neutral-600'
-								)}>
-								&nbsp;{balanceValue}
-							</p>
+							<p className={cl('text-xs', 'text-neutral-600')}>&nbsp;{balanceValue}</p>
 						</div>
 					)}
 				</div>
